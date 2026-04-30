@@ -8,11 +8,11 @@
 int main(){
 
     int server_socket;
-    
     int socket_binding;
-    struct sockaddr_in network_address;
     int listening;
-
+    struct sockaddr_in network_address;
+    //struct sockaddr_in peer_address;
+    int accepting;
 
     //int socket(int domain, int type, int protocol);
     server_socket = socket(AF_INET,SOCK_STREAM,0);
@@ -25,12 +25,21 @@ int main(){
 
     // information for the network address struct
     network_address.sin_family = AF_INET;
-    network_address.sin_port = 8080;
+    network_address.sin_port = htons(8080);
     inet_pton(AF_INET,"127.0.0.1",&network_address.sin_addr);
+   
+    // peer socket struct
+
+
+
+
 
     // binding the socket, needs to be done before you can listen
 
+
     socket_binding = bind(server_socket,(struct sockaddr*)&network_address, sizeof(network_address));
+
+
 
     //checking if the socket binded
     if (socket_binding < 0){
@@ -40,9 +49,31 @@ int main(){
 
         printf("Socket binded!!!\n");
     }
+
     // listening on the socket needs to be done before you can accept a connection
 
-    //listening = listen(server_socket,10)
+    listening = listen(server_socket,10);
+
+
+    if (listening < 0){
+        printf("Server socket isn't listening\n");
+
+    }else {
+
+        printf("Socket Listening!!!\n");
+    }
+
+
+    accepting = accept(server_socket,NULL,NULL);
+
+    if (accepting < 0){
+        printf("Server socket isn't accepting\n");
+
+    }else {
+
+        printf("Socket accepted!!!\n");
+    }
+
 
 
     return 0;
